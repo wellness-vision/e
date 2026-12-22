@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sauna · Visor 3D</title>
+<style>
+body{margin:0;background:#fff;color:#252525;font:16px system-ui}
+header{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;border-bottom:1px solid #ddd}
+h1{font-size:18px;margin:0} a{color:inherit} model-viewer{height:calc(100dvh - 60px);width:100%;display:block}
+#status{position:absolute;top:52%;width:100%;text-align:center;pointer-events:none}
+</style>
+<header><h1>Sauna · Visor 3D</h1><a href="./sauna5.glb" download>Descargar GLB</a></header>
+<model-viewer id="model" src="./sauna5.glb" camera-controls touch-action="pan-y" alt="Modelo 3D de la sauna"></model-viewer>
+<p id="status" role="status">Cargando la sauna…</p>
+<script type="module">
+const model = document.querySelector('#model');
+const status = document.querySelector('#status');
+model.addEventListener('load', () => { status.hidden = true; });
+model.addEventListener('error', () => { status.textContent = 'No se pudo abrir el modelo 3D.'; });
+try {
+  await import('https://cdn.jsdelivr.net/npm/@google/model-viewer@4.0.0/dist/model-viewer.min.js');
+} catch {
+  status.textContent = 'No se pudo cargar el visor 3D.';
+}
+</script>
+</html>
